@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoodClaw - AI Agents for GoodDollar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-text {
+      background: linear-gradient(135deg, #35D07F 0%, #00C3FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-gradient {
+      background: linear-gradient(135deg, rgba(53, 208, 127, 0.1) 0%, rgba(0, 195, 255, 0.1) 100%);
+      border: 1px solid rgba(53, 208, 127, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="border-b border-gray-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#35D07F] to-[#00C3FF] flex items-center justify-center">
+          <span class="text-white font-bold text-xl">G</span>
+        </div>
+        <span class="text-xl font-bold gradient-text">GoodClaw</span>
+      </div>
+      <nav class="flex items-center gap-8">
+        <a href="#claws" class="text-gray-600 hover:text-[#35D07F] transition-colors">Claws</a>
+        <a href="#" class="text-gray-600 hover:text-[#35D07F] transition-colors">Dashboard</a>
+        <a href="#" class="text-gray-600 hover:text-[#35D07F] transition-colors">Docs</a>
+      </nav>
+      <button onclick="connectWallet()" id="connectBtn" class="px-6 py-2 rounded-xl bg-gradient-to-r from-[#35D07F] to-[#00C3FF] text-white font-bold">
+        Connect Wallet
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-4 py-20 text-center">
+    <div class="inline-block mb-6 px-4 py-2 rounded-full bg-[#35D07F]/10 border border-[#35D07F]/20">
+      <span class="text-[#35D07F] text-sm font-medium">Powered by Celo & GoodDollar</span>
+    </div>
+    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+      <span class="gradient-text">AI Agents</span>
+      <br>
+      <span class="text-gray-900">for the Real World</span>
+    </h1>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
+      Pay G$ to trigger autonomous AI agents called Claws that execute real-world tasks
+      on GitHub, ClickUp, Twitter, and more.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button onclick="connectWallet()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-[#35D07F] to-[#00C3FF] text-white font-bold hover:opacity-90">
+        Connect Wallet
+      </button>
+      <a href="#claws" class="px-8 py-4 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:border-[#35D07F] hover:text-[#35D07F] transition-colors">
+        Browse Claws
+      </a>
+    </div>
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+      <div class="card-gradient rounded-2xl p-6">
+        <div class="text-4xl font-bold gradient-text mb-2">3+</div>
+        <div class="text-gray-600">Active Claws</div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6">
+        <div class="text-4xl font-bold gradient-text mb-2">G$</div>
+        <div class="text-gray-600">Pay with GoodDollar</div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6">
+        <div class="text-4xl font-bold gradient-text mb-2">AI</div>
+        <div class="text-gray-600">LangChain Powered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Claws Section -->
+  <section id="claws" class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold mb-8 text-center">
+      Available <span class="gradient-text">Claws</span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- DevClaw -->
+      <div class="card-gradient rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer" onclick="openModal('dev')">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center mb-4">
+          <span class="text-2xl">💻</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2">DevClaw</h3>
+        <p class="text-gray-600 text-sm mb-4">GitHub operations agent for creating issues, PRs, and code analysis</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">create issue</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">create pr</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">vibe check</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-bold gradient-text">100 G$</span>
+          <button class="px-4 py-2 rounded-lg bg-[#35D07F] text-white font-medium">Execute</button>
+        </div>
+      </div>
+
+      <!-- AdminClaw -->
+      <div class="card-gradient rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer" onclick="openModal('admin')">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
+          <span class="text-2xl">📋</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2">AdminClaw</h3>
+        <p class="text-gray-600 text-sm mb-4">ClickUp operations agent for task management and team coordination</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">create task</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">update task</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">assign members</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-bold gradient-text">50 G$</span>
+          <button class="px-4 py-2 rounded-lg bg-[#35D07F] text-white font-medium">Execute</button>
+        </div>
+      </div>
+
+      <!-- SocialClaw -->
+      <div class="card-gradient rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer" onclick="openModal('social')">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mb-4">
+          <span class="text-2xl">📢</span>
+        </div>
+        <h3 class="text-xl font-bold mb-2">SocialClaw</h3>
+        <p class="text-gray-600 text-sm mb-4">Social media agent for Twitter and Telegram engagement</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">post tweet</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">send telegram</span>
+          <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">schedule post</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-bold gradient-text">25 G$</span>
+          <button class="px-4 py-2 rounded-lg bg-[#35D07F] text-white font-medium">Execute</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto">
+      <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center justify-between">
+          <h2 id="modalTitle" class="text-2xl font-bold">Claw Name</h2>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200">✕</button>
+        </div>
+        <p id="modalDesc" class="text-gray-600 mt-2">Description</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Task Description</label>
+          <textarea id="taskInput" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#35D07F] focus:ring-2 focus:ring-[#35D07F]/20 outline-none resize-none" rows="4" placeholder="Describe what you want the Claw to do..."></textarea>
+        </div>
+        <button onclick="executeTask()" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#35D07F] to-[#00C3FF] text-white font-bold hover:opacity-90">
+          Pay <span id="priceDisplay">100</span> G$ & Execute
+        </button>
+        <div id="resultArea" class="hidden bg-[#35D07F]/10 rounded-xl p-4 border border-[#35D07F]/20">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[#35D07F]">✓</span>
+            <span class="font-medium text-[#35D07F]">Task Completed</span>
+          </div>
+          <pre id="resultText" class="text-sm text-gray-700 whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+      <div class="p-6 bg-gray-50 rounded-b-2xl">
+        <h4 class="font-medium mb-3">Available Tools</h4>
+        <div id="toolsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const claws = {
+      dev: {
+        name: 'DevClaw',
+        description: 'GitHub operations agent for creating issues, PRs, and code analysis',
+        price: 100,
+        tools: ['create_issue', 'create_pr', 'vibe_check', 'commit_analysis']
+      },
+      admin: {
+        name: 'AdminClaw',
+        description: 'ClickUp operations agent for task management and team coordination',
+        price: 50,
+        tools: ['create_task', 'update_task', 'assign_members', 'set_priority']
+      },
+      social: {
+        name: 'SocialClaw',
+        description: 'Social media agent for Twitter and Telegram engagement',
+        price: 25,
+        tools: ['post_tweet', 'send_telegram', 'schedule_post', 'engagement_report']
+      }
+    };
+
+    let currentClaw = null;
+    let walletConnected = false;
+
+    function connectWallet() {
+      const btn = document.getElementById('connectBtn');
+      btn.innerHTML = '<span class="inline-block animate-pulse">Connecting...</span>';
+      setTimeout(() => {
+        walletConnected = true;
+        btn.innerHTML = '0x1a2b...3c4d';
+        btn.classList.add('bg-[#35D07F]/10', 'border', 'border-[#35D07F]/20', 'text-[#35D07F]');
+      }, 1500);
+    }
+
+    function openModal(type) {
+      currentClaw = type;
+      const claw = claws[type];
+      document.getElementById('modalTitle').textContent = claw.name;
+      document.getElementById('modalDesc').textContent = claw.description;
+      document.getElementById('priceDisplay').textContent = claw.price;
+      
+      const toolsList = document.getElementById('toolsList');
+      toolsList.innerHTML = claw.tools.map(tool => `
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span class="w-2 h-2 rounded-full bg-[#35D07F]"></span>
+          <span class="font-medium">${tool.replace('_', ' ')}</span>
+        </div>
+      `).join('');
+      
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('resultArea').classList.add('hidden');
+      document.getElementById('taskInput').value = '';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+      currentClaw = null;
+    }
+
+    function executeTask() {
+      const prompt = document.getElementById('taskInput').value;
+      if (!prompt.trim()) {
+        alert('Please enter a task description');
+        return;
+      }
+
+      const resultArea = document.getElementById('resultArea');
+      const resultText = document.getElementById('resultText');
+      
+      let result = '';
+      if (currentClaw === 'dev') {
+        result = `✅ GitHub Issue Created\nTitle: ${prompt.slice(0, 50)}...\nRepository: gooddollar/goodprotocol\nIssue #1234: https://github.com/gooddollar/goodprotocol/issues/1234`;
+      } else if (currentClaw === 'admin') {
+        result = `✅ ClickUp Task Created\nTask: ${prompt.slice(0, 50)}...\nStatus: Open\nPriority: Medium\nTask ID: #abc123`;
+      } else {
+        result = `✅ Social Post Published\nPlatform: Twitter\nContent: "${prompt.slice(0, 100)}..."\nTweet ID: ${Date.now()}`;
+      }
+
+      resultText.textContent = result;
+      resultArea.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

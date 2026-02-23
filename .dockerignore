@@ -1,0 +1,7 @@
+node_modules
+npm-debug.log
+.next
+.git
+.env*.local
+*.md
+demo.html
